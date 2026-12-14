@@ -17,11 +17,11 @@ export const BUSINESS = {
   },
   links: {
     maps: 'https://maps.app.goo.gl/nxXS9UwqxxVhFLNx9',
-    whatsappBase: 'https://wa.me/5581930861747',
+    whatsappBase: 'https://wa.me/5581993086174',
     instagram: 'https://www.instagram.com/johnbarber_guararapes/',
     googleReview: 'https://search.google.com/local/writereview?placeid=ChIJodg1UoDhqgcRWb1L9GGWETA',
   },
-  phoneDisplay: '(81) 93086-1747',
+  phoneDisplay: '(81) 99308-6174',
   instagramHandle: '@johnbarber_guararapes',
   logoSrc: '/logo-john-barber.jpg',
   timezone: 'America/Sao_Paulo',

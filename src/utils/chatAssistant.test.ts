@@ -8,7 +8,7 @@ test('answers Clube plans accurately with exact prices and WhatsApp action', () 
   assert.match(reply.text, /109,90/);
   assert.match(reply.text, /169,90/);
   assert.match(reply.text, /segunda a sexta/i);
-  assert.ok(reply.actions?.[0].href.startsWith('https://wa.me/5581930861747?text='));
+  assert.ok(reply.actions?.[0].href.startsWith('https://wa.me/5581993086174?text='));
 });
 
 test('answers walk-in policy without inventing booking links', () => {
@@ -37,7 +37,7 @@ test('answers specific service without inventing prices and generates encoded Wh
   assert.match(reply.text, /Finalização/);
   assert.match(reply.text, /laquê ou pomada/i);
   assert.doesNotMatch(reply.text, /R\$\s*\d+/);
-  assert.ok(reply.actions?.[0].href.includes('wa.me/5581930861747'));
+  assert.ok(reply.actions?.[0].href.includes('wa.me/5581993086174'));
 });
 
 test('answers Mensalista rule accurately', () => {
@@ -45,7 +45,7 @@ test('answers Mensalista rule accurately', () => {
   assert.match(reply.text, /6 serviços ou 30 dias/);
 });
 
-test('answers Google review and Instagram requests with official links', () => {
+test('answers Google review, Instagram, and WhatsApp contact with official links and updated phone', () => {
   const review = generateAssistantReply('quero avaliar no google');
   assert.equal(
     review.actions?.[0].href,
@@ -54,4 +54,8 @@ test('answers Google review and Instagram requests with official links', () => {
 
   const insta = generateAssistantReply('qual o instagram?');
   assert.equal(insta.actions?.[0].href, 'https://www.instagram.com/johnbarber_guararapes/');
+
+  const whatsapp = generateAssistantReply('qual o whatsapp?');
+  assert.match(whatsapp.text, /\(81\) 99308-6174/);
+  assert.ok(whatsapp.actions?.[0].href.startsWith('https://wa.me/5581993086174?text='));
 });
