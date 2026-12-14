@@ -1,0 +1,6 @@
+{
+  "name": "John Barber | Shopping Guararapes",
+  "description": "Barbearia John Barber no Shopping Guararapes (ao lado da Riachuelo). Sem agendamento, é só chegar! Conheça o Clube John Barber, serviços e horários.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

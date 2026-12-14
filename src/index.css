@@ -1,0 +1,291 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    min-height: 100dvh;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    text-rendering: optimizeLegibility;
+  }
+
+  .dark body {
+    letter-spacing: 0.006em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Subtle editorial architectural grid */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(200, 155, 60, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 155, 60, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dark .bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(200, 155, 60, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 155, 60, 0.065) 1px, transparent 1px);
+}
+
+/* Hero outer emblem smooth 60fps float (applied only on outer wrapper, never on img) */
+@keyframes hero-logo-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.hero-logo-float {
+  animation: hero-logo-float 5s ease-in-out infinite;
+  backface-visibility: hidden;
+}
+
+/* Subtle breathing golden aura behind Hero circular emblem */
+@keyframes hero-logo-glow {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.hero-logo-glow {
+  animation: hero-logo-glow 5s ease-in-out infinite;
+}
+
+/* Exclusive Border Beam for the 3 Clube cards */
+@keyframes border-beam-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.club-border-beam {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+  padding: 1.5px;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.club-border-beam::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(220%, 720px);
+  height: max(220%, 720px);
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 278deg,
+    rgba(184, 134, 45, 0.28) 308deg,
+    #c89b3c 336deg,
+    #ebd08a 352deg,
+    transparent 360deg
+  );
+  animation: border-beam-spin 8s linear infinite;
+  animation-delay: var(--beam-delay, 0s);
+  will-change: transform;
+}
+
+.club-border-beam--featured::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 255deg,
+    rgba(200, 155, 60, 0.35) 292deg,
+    #c89b3c 330deg,
+    #f2db9b 350deg,
+    transparent 360deg
+  );
+}
+
+/* Subtle diagonal shimmer on primary WhatsApp CTA hover */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: -40% auto -40% 0;
+  width: 42%;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  transform: translate3d(-160%, 0, 0) skewX(-18deg);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-shimmer:hover::after,
+.btn-shimmer:focus-visible::after {
+  transform: translate3d(320%, 0, 0) skewX(-18deg);
+}
+
+/* Soft pulse for live status dot and floating WhatsApp button */
+@keyframes status-dot-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.animate-status-pulse {
+  animation: status-dot-pulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes soft-pulse {
+  0%,
+  72%,
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  78% {
+    transform: scale(1.04);
+    opacity: 0.42;
+  }
+  96% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 4s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Scroll reveal (compositor-only: transform & opacity) */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Smooth chat entrance */
+@keyframes chat-pop-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-chat-in {
+  animation: chat-pop-in 190ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Thin scrollbar inside chat messages container */
+.chat-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(184, 134, 45, 0.35) transparent;
+}
+
+.chat-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(184, 134, 45, 0.35);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-logo-float,
+  .hero-logo-glow,
+  .club-border-beam::before,
+  .animate-status-pulse,
+  .animate-soft-pulse,
+  .animate-chat-in {
+    animation: none !important;
+  }
+
+  .club-border-beam::before {
+    background: rgba(200, 155, 60, 0.45);
+  }
+
+  .btn-shimmer::after {
+    display: none;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

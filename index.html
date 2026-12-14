@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#121110" />
+    <title>John Barber | Shopping Guararapes — Estilo em cada corte</title>
+    <meta
+      name="description"
+      content="Barbearia John Barber no Shopping Guararapes, ao lado da Riachuelo. Atendimento sem agendamento, é só chegar! Conheça os planos do Clube John Barber e serviços."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="John Barber | Shopping Guararapes" />
+    <meta property="og:title" content="John Barber | Shopping Guararapes — Estilo em cada corte" />
+    <meta
+      property="og:description"
+      content="Atendimento por ordem de chegada no Shopping Guararapes (ao lado da Riachuelo). Planos ilimitados de segunda a sexta no Clube John Barber."
+    />
+    <link rel="icon" type="image/jpeg" href="/logo-john-barber.jpg" />
+    <link rel="apple-touch-icon" href="/logo-john-barber.jpg" />
+    <meta property="og:image" content="/logo-john-barber.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="John Barber | Shopping Guararapes — Estilo em cada corte" />
+    <meta
+      name="twitter:description"
+      content="Barbearia no Shopping Guararapes (ao lado da Riachuelo). Sem agendamento, é só chegar! Clube Corte, Barba e Cabelo e Barba."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('johnbarber-theme');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+            if (meta) meta.setAttribute('content', '#FAF8F5');
+          } else {
+            document.documentElement.classList.add('dark');
+            if (meta) meta.setAttribute('content', '#121110');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["Barbershop", "LocalBusiness"],
+        "name": "John Barber | Shopping Guararapes",
+        "slogan": "Estilo em cada corte",
+        "foundingDate": "2023",
+        "description": "Barbearia no Shopping Guararapes, ao lado da Riachuelo, em Piedade, Jaboatão dos Guararapes. Atendimento por ordem de chegada, sem agendamento.",
+        "telephone": "+55-81-93086-1747",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Avenida Barreto de Menezes, 800 — Shopping Guararapes (Ao lado da Riachuelo)",
+          "addressLocality": "Jaboatão dos Guararapes",
+          "addressRegion": "PE",
+          "postalCode": "54410-100",
+          "addressCountry": "BR"
+        },
+        "hasMap": "https://maps.app.goo.gl/nxXS9UwqxxVhFLNx9",
+        "sameAs": [
+          "https://www.instagram.com/johnbarber_guararapes/",
+          "https://maps.app.goo.gl/nxXS9UwqxxVhFLNx9"
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "09:00",
+            "closes": "22:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Sunday",
+            "opens": "09:00",
+            "closes": "21:00"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#FAF8F5] text-[#171513] antialiased selection:bg-[#C89B3C]/25 dark:bg-[#121110] dark:text-[#F5F2EC]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
